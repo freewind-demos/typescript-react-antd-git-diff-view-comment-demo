@@ -28,9 +28,32 @@ const App: FC = () => {
     }
 
     useEffect(() => {
-        document
-            .querySelectorAll('.diff-line-extend-wrapper')
-            .forEach((element) => element.classList.remove('diff-line-extend-wrapper'))
+        const removeWrapperClasses = () => {
+            document
+                .querySelectorAll('.diff-line-widget-wrapper, .diff-line-extend-wrapper')
+                .forEach((element) => {
+                    const list = element.classList
+                    list.remove('diff-line-widget-wrapper')
+                    list.remove('diff-line-extend-wrapper')
+                })
+        }
+
+        removeWrapperClasses()
+
+        const observer = new MutationObserver(() => {
+            removeWrapperClasses()
+        })
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['class'],
+        })
+
+        return () => {
+            observer.disconnect()
+        }
     }, [])
 
     return (
