@@ -1,6 +1,6 @@
 // 引入 React FC 类型。
 import {FC} from 'react'
-import {Card} from "antd";
+import {Alert, Flex, theme} from "antd";
 
 // SavedReviewExtendLine 组件 props。
 export type SavedReviewExtendLineProps = {
@@ -10,6 +10,8 @@ export type SavedReviewExtendLineProps = {
 
 // 用库原生 extend 行渲染已保存 review，视觉上与 diff 一体。
 export const SavedReviewExtendLine: FC<SavedReviewExtendLineProps> = ({data}) => {
+    const {token} = theme.useToken()
+
     // 无数据时不渲染 extend 行内容。
     if (!data.length) {
         return null
@@ -17,12 +19,10 @@ export const SavedReviewExtendLine: FC<SavedReviewExtendLineProps> = ({data}) =>
 
     // 渲染贴近 GitHub inline comment 的条状区域。
     return (
-        <Card size={'small'} style={{margin: '4px auto'}}>
+        <Flex vertical gap={"small"} style={{color: token.colorText}}>
             {data.map((text, index) => (
-                <div key={index}>
-                    {text}
-                </div>
+                <Alert type={"success"} key={index} title={text} showIcon/>
             ))}
-        </Card>
+        </Flex>
     )
 }
