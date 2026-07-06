@@ -1,6 +1,6 @@
 import {DiffModeEnum, DiffView} from '@git-diff-view/react'
 import {Card, Space, Typography} from 'antd'
-import {FC, useEffect, useState} from 'react'
+import {FC, useState} from 'react'
 import {buildDiffFile} from './buildDiffFile'
 import {ReviewWidgetLine} from './ReviewWidgetLine'
 import {SavedReviewExtendLine} from './SavedReviewExtendLine'

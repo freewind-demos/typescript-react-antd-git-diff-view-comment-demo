@@ -1,7 +1,8 @@
 // 引入 antd 按钮与输入组件。
 import {Button, Input, Space, Typography} from 'antd'
 // 引入 React hooks 与 FC 类型。
-import {FC, useEffect, useState} from 'react'
+import {FC, useEffect, useRef, useState} from 'react'
+import {removeClassFromAncestorChain} from './removeClassFromAncestorChain'
 
 // ReviewWidgetLine 组件 props。
 export type ReviewWidgetLineProps = {
@@ -15,6 +16,7 @@ export type ReviewWidgetLineProps = {
 export const ReviewWidgetLine: FC<ReviewWidgetLineProps> = ({onSave, onClose}) => {
     // 编辑中的 draft 文案。
     const [draft, setDraft] = useState('')
+    const rootRef = useRef<HTMLDivElement>(null)
 
     // 提交 Save：写入 extendData 并关闭 widget。
     const handleSave = () => {
@@ -33,14 +35,12 @@ export const ReviewWidgetLine: FC<ReviewWidgetLineProps> = ({onSave, onClose}) =
     }
 
     useEffect(() => {
-        document
-            .querySelectorAll('.diff-line-widget-wrapper')
-            .forEach((element) => element.classList.remove('diff-line-widget-wrapper'))
-    }, []);
+        removeClassFromAncestorChain(rootRef.current, 'diff-line-widget-wrapper')
+    }, [])
 
     // 渲染 widget 编辑条。
     return (
-        <div>
+        <div ref={rootRef}>
             <Space direction="vertical" style={{width: '100%'}}>
                 <Typography.Text strong>添加 Review 备注</Typography.Text>
                 <Input.TextArea
