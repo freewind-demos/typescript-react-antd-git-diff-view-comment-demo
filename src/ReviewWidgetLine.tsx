@@ -1,7 +1,7 @@
 // 引入 antd 按钮与输入组件。
 import {Button, Input, Space, Typography} from 'antd'
 // 引入 React hooks 与 FC 类型。
-import {FC, useState} from 'react'
+import {FC, useEffect, useState} from 'react'
 
 // ReviewWidgetLine 组件 props。
 export type ReviewWidgetLineProps = {
@@ -31,6 +31,12 @@ export const ReviewWidgetLine: FC<ReviewWidgetLineProps> = ({onSave, onClose}) =
         // 清空 draft，方便下次在同位置继续添加。
         setDraft('')
     }
+
+    useEffect(() => {
+        document
+            .querySelectorAll('.diff-line-widget-wrapper')
+            .forEach((element) => element.classList.remove('diff-line-widget-wrapper'))
+    }, []);
 
     // 渲染 widget 编辑条。
     return (

@@ -27,35 +27,6 @@ const App: FC = () => {
         setExtendData((prev) => appendReviewExtendData(prev, side, lineNumber, text))
     }
 
-    useEffect(() => {
-        const removeWrapperClasses = () => {
-            document
-                .querySelectorAll('.diff-line-widget-wrapper, .diff-line-extend-wrapper')
-                .forEach((element) => {
-                    const list = element.classList
-                    list.remove('diff-line-widget-wrapper')
-                    list.remove('diff-line-extend-wrapper')
-                })
-        }
-
-        removeWrapperClasses()
-
-        const observer = new MutationObserver(() => {
-            removeWrapperClasses()
-        })
-
-        observer.observe(document.body, {
-            childList: true,
-            subtree: true,
-            attributes: true,
-            attributeFilter: ['class'],
-        })
-
-        return () => {
-            observer.disconnect()
-        }
-    }, [])
-
     return (
         <div style={{padding: 24, maxWidth: 960, margin: '0 auto'}}>
             <Card title="Comment Demo">
