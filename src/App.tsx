@@ -1,6 +1,6 @@
 import {DiffModeEnum, DiffView} from '@git-diff-view/react'
 import {Card, Space, Typography} from 'antd'
-import {FC, useState} from 'react'
+import {FC, useEffect, useState} from 'react'
 import {buildDiffFile} from './buildDiffFile'
 import {ReviewWidgetLine} from './ReviewWidgetLine'
 import {SavedReviewExtendLine} from './SavedReviewExtendLine'
@@ -26,6 +26,12 @@ const App: FC = () => {
     ) => {
         setExtendData((prev) => appendReviewExtendData(prev, side, lineNumber, text))
     }
+
+    useEffect(() => {
+        document
+            .querySelectorAll('.diff-line-extend-wrapper')
+            .forEach((element) => element.classList.remove('diff-line-extend-wrapper'))
+    }, [])
 
     return (
         <div style={{padding: 24, maxWidth: 960, margin: '0 auto'}}>
