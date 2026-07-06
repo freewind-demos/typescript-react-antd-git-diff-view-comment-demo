@@ -1,6 +1,7 @@
 // 引入 React FC 类型。
 import {FC} from 'react'
 import {Alert, Flex} from "antd";
+import './SavedReviewExtendLine.css';
 
 // SavedReviewExtendLine 组件 props。
 export type SavedReviewExtendLineProps = {
@@ -17,7 +18,7 @@ export const SavedReviewExtendLine: FC<SavedReviewExtendLineProps> = ({data}) =>
 
     // 渲染贴近 GitHub inline comment 的条状区域。
     return (
-        <Flex vertical gap={"small"} style={{color: 'revert'}}>
+        <Flex vertical gap={"small"} className={"SavedReviewExtendLine"} style={{margin: '8px 0'}}>
             {data.map((text, index) => (
                 <Alert type={"success"} key={index} title={text} showIcon/>
             ))}

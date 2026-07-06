@@ -1,0 +1,7 @@
+.SavedReviewExtendLine {
+    color: revert;
+}
+
+.SavedReviewExtendLine * {
+    color: revert;
+}
